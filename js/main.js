@@ -13,6 +13,8 @@
   const BASE = window.ASSET_BASE || '';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const src = p => (/^(https?:)?\/\//.test(p) ? p : BASE + p);
+  /* Phones get the small copy from thumbs/ (same path, max 800px), larger screens the full image */
+  const pic = (p, alt, attrs = '') => `<picture><source media="(max-width:760px)" srcset="${esc(BASE + 'thumbs/' + p.slice(BASE.length))}" /><img src="${esc(src(p))}" alt="${esc(alt)}" decoding="async" ${attrs}/></picture>`;
   const per = P.person;
 
   /* Hero */
@@ -110,7 +112,7 @@
       const link = c === caseChapter ? `href="#case-study/${slug(it.title)}"` : `href="#" data-c="${ci}" data-i="${ii}"`;
       return `<a class="${cls}" ${link}>
         <div class="tile__media${logoLike[c.id] ? ' is-logo' : ''}">
-          <img src="${esc(src(it.img))}" alt="${esc(it.title)}" loading="lazy" decoding="async" />
+          ${pic(it.img, it.title, 'loading="lazy" ')}
           ${it.video ? '<span class="tile__play" aria-hidden="true"></span>' : ''}
         </div>
         <div class="tile__cap"><span class="tile__title">${esc(it.title)}</span><span class="tile__meta">${esc(meta)}</span></div>
@@ -118,7 +120,7 @@
     }).join('');
     return `<section class="chapter" id="chapter-${esc(c.id)}">
       <div class="chapter__head reveal">
-        <h2 class="statement">${esc(c.title)}. <span class="muted">${esc(c.line)}</span></h2>
+        <h2 class="statement">${esc(c.kicker)}. <span class="muted">${esc(c.line)}</span></h2>
       </div>
       <div class="grid${threeCol[c.id] ? ' grid--3' : ''}">${tiles}</div>
     </section>`;
@@ -186,14 +188,14 @@
     const next = c.items[(ii + 1) % c.items.length];
     body.innerHTML = `
       <div class="v-head">
-        <div><p class="chapter__num">${esc(c.title)}</p>
+        <div><p class="chapter__num">${esc(c.kicker)}</p>
           <h2 class="v-title">${esc(it.title)}</h2><p class="v-meta">${esc(it.tag || c.kicker)}</p></div>
         <p class="v-text">${esc(it.text || c.line)}</p>
       </div>
       <div class="v-hero">${media(gallery[0], true, true)}</div>
       ${facts ? `<div class="v-facts">${facts}</div>` : ''}
       ${gallery.length > 1 ? `<div class="v-gallery">${gallery.slice(1).map((g, k) => media(g, k % 5 === 4)).join('')}</div>` : ''}
-      ${c.items.length > 1 ? `<div class="v-next"><span>Next in ${esc(c.title)}</span><button type="button" class="js-next">${esc(next.title)} →</button></div>` : ''}`;
+      ${c.items.length > 1 ? `<div class="v-next"><span>Next in ${esc(c.kicker)}</span><button type="button" class="js-next">${esc(next.title)} →</button></div>` : ''}`;
     show(it.title);
     const v = body.querySelector('video'); if (it.video && v) v.play().catch(() => {});
   }
@@ -215,7 +217,7 @@
         <p>How each project was made, from the first idea to the finished work.</p></div>
       <ul class="cs-list">${cases.map(it => `
         <li><a class="cs-row" href="#case-study/${slug(it.title)}">
-          <div class="cs-row__img"><img src="${esc(src(it.img))}" alt="" decoding="async" /></div>
+          <div class="cs-row__img">${pic(it.img, '')}</div>
           <div><h3 class="cs-row__title">${esc(it.title)}</h3><p class="cs-row__meta">${esc(it.tag)}</p></div>
           <div><p class="cs-row__text">${esc(it.text)}</p><span class="cs-row__go">Read case study →</span></div>
         </a></li>`).join('')}</ul>`;
@@ -249,7 +251,7 @@
         <div class="cs-step__text"><p class="cs-step__no">${two(k + 1)} / ${two(steps.length)}</p>
           <h3>${esc(s.title)}</h3>${s.note ? `<p>${esc(s.note)}</p>` : ''}</div>
         <div class="cs-step__media${s.shots.length > 3 ? ' is-many' : ''}">${s.shots.map(g =>
-          `<img src="${esc(src(g.src))}" alt="${esc(it.title + ': ' + s.title)}" loading="lazy" decoding="async" />`).join('')}</div>
+          pic(g.src, it.title + ': ' + s.title, 'loading="lazy" ')).join('')}</div>
       </section>`).join('')}
       <div class="v-next"><span>Next case study</span><a class="cs-next" href="#case-study/${slug(next.title)}">${esc(next.title)} →</a></div>`;
     show(it.title + ' case study');
