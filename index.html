@@ -4,142 +4,65 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gift Thabanyane — Designer</title>
-  <meta name="description" content="Gift Thabanyane — identity, packaging, layout, web and marketing designer, digital photographer, 3D modeller and video editor. A portfolio told in nine chapters, from a single mark to the process behind it." />
-  <meta name="theme-color" content="#0b0a09" />
+  <meta name="description" content="Gift Thabanyane — identity, packaging, layout, web and marketing designer, digital photographer, 3D modeller and video editor in Johannesburg. A portfolio told in nine chapters." />
+  <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Syne:wght@400..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="is-loading">
+<body>
 
-  <!-- ===== Preloader: night before dawn ===== -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__sun"></div>
-    <p class="loader__line">Every mark begins <em>before dawn.</em></p>
-    <span class="loader__count">000</span>
-  </div>
-
-  <!-- ===== Atmosphere ===== -->
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
-  <div class="peek" aria-hidden="true"><img alt="" /></div>
-
-  <!-- ===== Header ===== -->
-  <header class="top">
-    <a href="#top" class="top__mark" data-magnetic aria-label="Back to top">
-      <span class="top__sun"></span>IMMACULATE
-    </a>
-    <div class="top__actions">
-      <button class="pill thread-toggle" type="button" aria-pressed="false" data-magnetic>
-        <span class="pill__dot"></span><span class="thread-toggle__txt">Follow one idea</span>
-      </button>
-      <button class="pill menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-magnetic>Chapters</button>
-    </div>
+  <header class="hd">
+    <a class="hd__name" href="#top">Design portfolio</a>
+    <nav class="hd__nav" aria-label="Main">
+      <a class="hd__link" href="#case-studies">Case studies</a>
+      <button class="hd__link hd__drop js-projects" type="button" aria-expanded="false" aria-controls="projects-menu">Projects</button>
+      <a class="hd__link" href="#contact">Contact</a>
+    </nav>
   </header>
-
-  <!-- ===== Full-screen chapter menu ===== -->
-  <nav class="menu" id="menu" aria-label="Chapters" hidden>
-    <ol class="menu__list"></ol>
-    <div class="menu__foot">
-      <a class="menu__mail" href="#epilogue">Epilogue — Let's talk</a>
-    </div>
-  </nav>
+  <nav class="drop" id="projects-menu" aria-label="Projects" hidden></nav>
 
   <main id="top">
-    <!-- ===== Prologue / Hero ===== -->
-    <section class="hero" data-tone='{"bg":"#0b0a09","fg":"#efe8dc","accent":"#ff5a1f"}'>
-      <div class="hero__sky" aria-hidden="true"><div class="hero__sun"></div><div class="hero__horizon"></div></div>
-      <p class="hero__eyebrow mono"><span></span><span class="hero__clock"></span></p>
+    <section class="hero">
+      <div class="hero__sky" aria-hidden="true"><div class="hero__sun"></div><div class="hero__horizon"></div><div class="hero__grain"></div></div>
       <h1 class="hero__name" aria-label="Gift Thabanyane">
-        <span class="hero__row" data-word="first"></span>
-        <span class="hero__row hero__row--b" data-word="last"></span>
+        <span class="hero__row" aria-hidden="true">Gift</span>
+        <span class="hero__row" aria-hidden="true">Thabanyane</span>
       </h1>
       <div class="hero__meta">
-        <p class="hero__role"><span class="mono">I am a</span> <span class="role-swap" aria-live="polite"></span></p>
-        <p class="hero__intro"></p>
+        <p class="hero__role"><span class="mono">I am a</span> <span class="role-swap js-role"></span></p>
+        <p class="hero__intro js-intro"></p>
       </div>
-      <a href="#chapter-mark" class="hero__cue mono" data-cursor="Begin">
-        <span>Scroll — the story starts with a symbol</span><i></i>
-      </a>
+      <p class="data-error js-data-error" role="alert" hidden>Portfolio content could not load. The required <code>js/data.js</code> file is missing or does not define <code>window.PORTFOLIO</code>. Restore that file to display the portfolio.</p>
     </section>
 
-    <!-- ===== Table of contents marquee ===== -->
-    <div class="toc" aria-hidden="true"><div class="toc__track"></div></div>
-
-    <!-- ===== Chapters are rendered from js/data.js ===== -->
     <div id="story"></div>
 
-    <!-- ===== Epilogue / Contact ===== -->
-    <section class="epilogue" id="epilogue" data-tone='{"bg":"#ff5a1f","fg":"#120b07","accent":"#120b07"}'>
-      <p class="mono epilogue__eyebrow">Epilogue</p>
-      <h2 class="epilogue__title split">Let's make <em>the next mark</em> together.</h2>
-      <button class="epilogue__mail" type="button" data-cursor="Copy">
-        <span class="epilogue__mail-txt"></span>
-        <span class="epilogue__mail-note mono">Click to copy</span>
-      </button>
-      <div class="epilogue__grid">
-        <div>
-          <p class="mono">Write</p>
-          <a class="link email-link" href="#"></a>
-        </div>
-        <div>
-          <p class="mono">Call</p>
-          <a class="link phone-link" href="#"></a>
-        </div>
-        <div>
-          <p class="mono">Follow</p>
-          <ul class="socials"></ul>
-        </div>
+    <section class="epilogue reveal" id="contact">
+      <h2 class="statement">Every brand is a story. The next chapter could be yours.</h2>
+      <div class="contact">
+        <a class="contact__big js-email" href="#"></a>
+        <a class="contact__line js-phone" href="#"></a>
+        <p class="contact__line js-city"></p>
+        <ul class="contact__socials js-socials"></ul>
       </div>
+      <p class="roles js-roles"></p>
+      <footer class="ft">
+        <span>© <span class="js-year"></span> Gift Thabanyane</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="foot__marquee" aria-hidden="true"><div class="foot__track"></div></div>
-    <div class="foot__row mono">
-      <span>© <span class="year"></span> Gift Thabanyane</span>
-      <a href="#top" class="link">Back to dawn ↑</a>
-    </div>
-  </footer>
+  <a class="talk js-talk" href="#contact" aria-label="Let's talk">Let’s<br />talk</a>
 
-  <!-- ===== HUD: where you are in the story ===== -->
-  <div class="hud" aria-hidden="true">
-    <span class="hud__num mono"></span>
-    <span class="hud__title"></span>
-    <span class="hud__bar"><i></i></span>
+  <div class="viewer" hidden role="dialog" aria-modal="true" aria-label="Project">
+    <button class="viewer__close" type="button" aria-label="Close">Close ×</button>
+    <div class="viewer__body"></div>
   </div>
 
-  <!-- ===== Thread navigator ===== -->
-  <div class="threadnav" hidden>
-    <p class="mono">One idea, every medium — <b>Youth Day Art Festival</b></p>
-    <div class="threadnav__ctrl">
-      <button type="button" class="threadnav__prev" aria-label="Previous step">←</button>
-      <span class="threadnav__count mono">1 / 1</span>
-      <button type="button" class="threadnav__next" aria-label="Next step">→</button>
-    </div>
-  </div>
-
-  <!-- ===== Lightbox ===== -->
-  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Project viewer" hidden>
-    <button class="lightbox__close" type="button" aria-label="Close">Close ×</button>
-    <figure class="lightbox__stage"><div class="lightbox__media"></div>
-      <figcaption class="lightbox__cap"><span class="lightbox__title"></span><span class="lightbox__count mono"></span></figcaption>
-    </figure>
-    <button class="lightbox__nav lightbox__prev" type="button" aria-label="Previous">←</button>
-    <button class="lightbox__nav lightbox__next" type="button" aria-label="Next">→</button>
-  </div>
-
-  <!-- ===== Process view (case studies) ===== -->
-  <div class="process" role="dialog" aria-modal="true" aria-label="Design process" hidden>
-    <header class="process__top">
-      <div><p class="process__kicker mono"></p><h2 class="process__title"></h2></div>
-      <span class="process__count mono"></span>
-      <button class="pill process__close" type="button">Close ×</button>
-    </header>
-    <div class="process__bar"><i></i></div>
-    <div class="process__scroll"><div class="process__body"></div></div>
-  </div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
